@@ -1,4 +1,4 @@
-# CustomVisualEffectsDemo
+# SwiftUIVisualEffects
 
 A SwiftUI playground for the visual effect APIs introduced in WWDC24 — **Create custom visual effects with SwiftUI** (session 10151). Each screen isolates one technique so the code stays small enough to read in one sitting.
 
@@ -15,10 +15,10 @@ A SwiftUI playground for the visual effect APIs introduced in WWDC24 — **Creat
 
 A stitchable Metal shader distorts the card around the touch point. Pressing again does not restart the previous wave — every ripple keeps its own origin and start date, and the shader sums their displacement in a single `layerEffect` pass.
 
-- [`Ripple.metal`](CustomVisualEffectsDemo/Effects/Ripple.metal) — loops over the active ripples, accumulating displacement and highlight before one `layer.sample()`
-- [`RippleEffect`](CustomVisualEffectsDemo/Effects/RippleEffect.swift) — drives the clock with `TimelineView(.animation)`, paused while no ripple is alive
-- [`RippleModifier`](CustomVisualEffectsDemo/Effects/RippleModifier.swift) — passes origins and elapsed times as `Shader.Argument.floatArray`
-- [`RippleView`](CustomVisualEffectsDemo/Demos/RippleView.swift) — `simultaneousGesture(DragGesture(minimumDistance: 0))` so a ripple starts on touch down without blocking the scroll view
+- [`Ripple.metal`](SwiftUIVisualEffects/Effects/Ripple.metal) — loops over the active ripples, accumulating displacement and highlight before one `layer.sample()`
+- [`RippleEffect`](SwiftUIVisualEffects/Effects/RippleEffect.swift) — drives the clock with `TimelineView(.animation)`, paused while no ripple is alive
+- [`RippleModifier`](SwiftUIVisualEffects/Effects/RippleModifier.swift) — passes origins and elapsed times as `Shader.Argument.floatArray`
+- [`RippleView`](SwiftUIVisualEffects/Demos/RippleView.swift) — `simultaneousGesture(DragGesture(minimumDistance: 0))` so a ripple starts on touch down without blocking the scroll view
 
 Sliders adjust amplitude, frequency, decay, and speed live.
 
@@ -28,8 +28,8 @@ Sliders adjust amplitude, frequency, decay, and speed live.
 
 Two `scrollTransition` recipes on the same card. The first rotates, scales, and drops the card as it leaves the viewport; the second offsets its content against the scroll direction for a parallax feel.
 
-- [`ScrollEffectsView`](CustomVisualEffectsDemo/Demos/ScrollEffectsView.swift) — `scrollTransition`, `containerRelativeFrame`, `scrollTargetBehavior(.paging)`
-- [`ScrollEffectItemView`](CustomVisualEffectsDemo/Demos/View/ScrollEffectItemView.swift)
+- [`ScrollEffectsView`](SwiftUIVisualEffects/Demos/ScrollEffectsView.swift) — `scrollTransition`, `containerRelativeFrame`, `scrollTargetBehavior(.paging)`
+- [`ScrollEffectItemView`](SwiftUIVisualEffects/Demos/View/ScrollEffectItemView.swift)
 
 ### Visual Effect Hue Rotation
 
@@ -37,7 +37,7 @@ Two `scrollTransition` recipes on the same card. The first rotates, scales, and 
 
 `visualEffect` hands each card its own `GeometryProxy` during layout, so the hue can be derived from the card's position on screen without any state or `onChange` plumbing.
 
-- [`HueRotationView`](CustomVisualEffectsDemo/Demos/HueRotationView.swift)
+- [`HueRotationView`](SwiftUIVisualEffects/Demos/HueRotationView.swift)
 
 ### Mesh Gradient
 
@@ -45,7 +45,7 @@ Two `scrollTransition` recipes on the same card. The first rotates, scales, and 
 
 A 3×3 `MeshGradient` animating between two sets of control points. Only the points change — SwiftUI interpolates the mesh.
 
-- [`MeshGradientView`](CustomVisualEffectsDemo/Demos/MeshGradientView.swift)
+- [`MeshGradientView`](SwiftUIVisualEffects/Demos/MeshGradientView.swift)
 
 ### Custom Transition
 
@@ -53,15 +53,15 @@ A 3×3 `MeshGradient` animating between two sets of control points. Only the poi
 
 A custom `Transition` that composes scale, opacity, blur, rotation, and brightness, and reads `TransitionPhase` to spin in one direction on insertion and the other on removal.
 
-- [`TwirlTransition`](CustomVisualEffectsDemo/Effects/TwirlTransition.swift)
-- [`TransitionView`](CustomVisualEffectsDemo/Demos/TransitionView.swift)
+- [`TwirlTransition`](SwiftUIVisualEffects/Effects/TwirlTransition.swift)
+- [`TransitionView`](SwiftUIVisualEffects/Demos/TransitionView.swift)
 
 ## Project structure
 
 ```
-CustomVisualEffectsDemo
+SwiftUIVisualEffects
 ├── ContentView.swift
-├── CustomVisualEffectsDemoApp.swift
+├── SwiftUIVisualEffectsApp.swift
 ├── Demos
 │   ├── HueRotationView.swift
 │   ├── MeshGradientView.swift
@@ -87,12 +87,12 @@ One meaningful type per file, `Value` / `Function` / `View` section marks, proto
 
 ## Build
 
-Open `CustomVisualEffectsDemo.xcodeproj`, pick an iOS 18 simulator, and run.
+Open `SwiftUIVisualEffects.xcodeproj`, pick an iOS 18 simulator, and run.
 
 Command line:
 
 ```bash
-xcodebuild -project CustomVisualEffectsDemo.xcodeproj -scheme CustomVisualEffectsDemo -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
+xcodebuild -project SwiftUIVisualEffects.xcodeproj -scheme SwiftUIVisualEffects -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
 ```
 
 ## Credits
